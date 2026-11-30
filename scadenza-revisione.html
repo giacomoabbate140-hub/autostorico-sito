@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <script>
+/* Esclude le visite del proprietario da Google Analytics.
+   Apri una volta ?no_track=1 per disattivare il tracciamento su questo dispositivo, ?no_track=0 per riattivarlo. */
+(function(){
+  try {
+    var p = new URLSearchParams(location.search).get('no_track');
+    if (p === '1') localStorage.setItem('no_track', '1');
+    if (p === '0') localStorage.removeItem('no_track');
+    if (localStorage.getItem('no_track') === '1') window['ga-disable-G-HGBM2XETY7'] = true;
+  } catch (e) {}
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HGBM2XETY7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HGBM2XETY7');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scadenza revisione: calcola quando scade | Centro Revisione Abbate e Figli</title>
+  <link rel="canonical" href="https://abbaterevisioniauto.it/scadenza-revisione.html">
+<meta name="description" content="Calcola la scadenza della revisione di auto e moto: data di prima immatricolazione o ultima revisione, con promemoria sul calendario.">
+  <style>
+    :root { --navy:#041a2d; --navy-deep:#020c14; --yellow:#ffc400; --red:#cf1f1f; --blue:#2f9fe0; --white:#fff; --muted:#b9c7d1; --line:#31424f; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--white); background:#071018; font-family:Arial,Helvetica,sans-serif; opacity:0; animation:pageFadeIn .4s ease forwards; transition:opacity .28s ease; }
+    body.fade-out { opacity:0 !important; animation:none; }
+    @keyframes pageFadeIn { to { opacity:1; } }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1280px,calc(100% - 30px)); margin:auto; }
+
+    .notice { padding:9px 18px; color:var(--navy); background:var(--yellow); font-weight:900; text-align:center; }
+    header { position:sticky; top:0; z-index:20; background:#03121f; border-bottom:1px solid #263847; }
+    .topbar { display:flex; align-items:center; gap:24px; min-height:84px; }
+    .logo { margin-right:auto; font-weight:900; line-height:1.05; }
+    .logo strong { display:block; margin-top:4px; color:var(--yellow); font-size:23px; }
+    nav { display:flex; gap:23px; font-size:14px; font-weight:900; }
+    nav a { position:relative; padding:8px 0; }
+    nav a::after { position:absolute; right:0; bottom:0; left:0; height:2px; background:var(--yellow); content:""; transform:scaleX(0); transform-origin:center; transition:transform .2s ease; }
+    nav a:hover::after, nav a.active::after { transform:scaleX(1); }
+    .wa { padding:13px 18px; border-radius:8px; background:var(--yellow); color:var(--navy); font-weight:900; white-space:nowrap; }
+
+    .hero { padding:58px 0 48px; border-bottom:4px solid var(--yellow); background:linear-gradient(135deg,#041a2d,#092d4a); text-align:center; }
+    .hero h1 { margin:0; font-size:clamp(44px,7vw,74px); line-height:1; }
+    .hero h1 span { color:var(--yellow); }
+    .hero p { max-width:760px; margin:13px auto 0; color:#dce7ef; font-size:18px; line-height:1.4; }
+    .back { display:inline-flex; margin-top:20px; padding:11px 18px; border:2px solid #fff; border-radius:8px; font-weight:900; transition:background .2s ease,color .2s ease; }
+    .back:hover { background:#fff; color:var(--navy); }
+
+    main { padding:42px 0 70px; }
+    .intro { margin-bottom:32px; text-align:center; }
+    .intro h2 { display:inline-block; margin:0 0 12px; padding-bottom:10px; border-bottom:3px solid var(--yellow); font-size:40px; font-style:italic; }
+    .intro p { margin:0; color:var(--muted); }
+    .jobs { display:grid; gap:34px; }
+
+    .job { --accent:var(--yellow); overflow:hidden; position:relative; border:1px solid #3d5566; border-radius:14px; background:#0e1c27; box-shadow:0 22px 48px rgba(0,0,0,.35); }
+    .job:nth-of-type(3n+2) { --accent:var(--blue); }
+    .job:nth-of-type(3n+3) { --accent:var(--red); }
+    .job::before { position:absolute; top:0; right:0; left:0; z-index:1; height:6px; background:var(--accent); content:""; }
+    .job-head { display:flex; align-items:center; gap:15px; padding:23px 22px 21px; border-bottom:2px solid var(--accent); background:var(--navy-deep); }
+    .job-number, .phase-no { display:grid; flex:0 0 auto; place-items:center; border-radius:8px; background:var(--accent); color:#06131d; font-weight:900; }
+    .job-number { width:54px; height:49px; font-size:22px; }
+    .job-head h2 { margin:0; font-size:clamp(24px,3vw,31px); font-style:italic; line-height:1.1; }
+    .job-head h2 span { color:var(--yellow); }
+
+    .sequence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .phase { display:flex; min-width:0; padding:22px; border-right:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+    .phase:last-child { border-right:0; }
+    .phase img { width:100%; aspect-ratio:4 / 3; margin-bottom:17px; border:1px solid #425565; border-radius:8px; background:#111; object-fit:cover; cursor:zoom-in; transition:transform .3s ease,filter .3s ease; }
+    .phase img:hover { transform:scale(1.02); filter:brightness(1.06); }
+    .phase.no-media { justify-content:center; min-height:286px; background:linear-gradient(145deg,rgba(18,43,58,.9),rgba(8,21,30,.9)); }
+    .phase.no-media::before { display:block; width:34px; height:3px; margin-bottom:18px; background:var(--accent); content:""; }
+    .phase-no { width:42px; height:42px; margin:0 0 14px; font-size:18px; }
+    .phase h3 { margin:0 0 8px; font-size:19px; font-style:italic; line-height:1.15; }
+    .phase h3 strong { display:block; margin-top:4px; color:#fff; font-size:23px; font-style:normal; line-height:1.13; }
+    .phase p { margin:0; color:#d7e0e6; line-height:1.55; }
+
+    .job-foot { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:2px solid var(--accent); background:var(--navy-deep); }
+    .fact { padding:16px 20px; border-right:1px solid var(--line); }
+    .fact:last-child { border-right:0; }
+    .fact small { display:block; margin-bottom:5px; color:var(--yellow); font-weight:900; }
+    .fact strong { font-size:15px; line-height:1.4; }
+
+    .cta { margin-top:30px; padding:28px; border:1px solid #344653; border-radius:13px; background:#0b151d; text-align:center; }
+    .cta h2 { margin:0; font-style:italic; }
+    .cta p { color:var(--muted); }
+    .cta a { display:inline-flex; margin-top:8px; padding:14px 20px; border-radius:8px; background:var(--yellow); color:var(--navy); font-weight:900; transition:transform .2s ease,box-shadow .2s ease; }
+    .cta a:hover { box-shadow:0 10px 22px rgba(255,196,0,.35); transform:translateY(-3px); }
+    footer { padding:21px 0; border-top:1px solid #263746; background:#02080d; color:#d5dee7; font-size:13px; }
+    .footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+
+    @media (max-width:980px) { nav { gap:14px; font-size:12px; } .topbar { gap:16px; } }
+    @media (max-width:900px) { nav { display:none; } .sequence,.job-foot { grid-template-columns:1fr; } .phase,.fact { border-right:0; border-bottom:1px solid var(--line); } .phase:last-child,.fact:last-child { border-bottom:0; } .phase { min-height:0; } .phase.no-media { min-height:0; } .phase img { max-height:520px; object-fit:contain; } }
+    @media (max-width:600px) { .wrap { width:min(100% - 24px,1280px); } .topbar { min-height:72px; } .logo strong { font-size:21px; } .wa { padding:10px; font-size:12px; white-space:normal; } .hero { padding:45px 0; } .hero p { font-size:17px; } .intro h2 { font-size:34px; } .job-head { padding:20px; } .job-number { width:53px; height:48px; } .phase { padding:20px; } .jobs { gap:28px; } }
+  
+        /* ===== Prenotazione e calcolo scadenza ===== */
+    .new-tag { display:inline-block; margin-bottom:16px; padding:6px 14px; border-radius:999px; background:var(--yellow); color:#06131d; font-size:13px; font-weight:900; letter-spacing:.09em; }
+    .book-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .form-card { padding:26px; border:1px solid #3d5566; border-radius:14px; background:linear-gradient(135deg,#0b2540,#0e1c27); box-shadow:0 22px 48px rgba(0,0,0,.35); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; }
+    .field { display:grid; gap:7px; align-content:start; }
+    .field.full { grid-column:1 / -1; }
+    .field label { font-size:15.5px; font-weight:800; }
+    .field label span { color:var(--muted); font-weight:600; }
+    .field input, .field select, .field textarea { width:100%; box-sizing:border-box; padding:13px 14px; border:1px solid #4a6275; border-radius:8px; background:#06131d; color:#fff; font:inherit; font-size:16px; color-scheme:dark; }
+    .field textarea { resize:vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--yellow); outline-offset:1px; border-color:var(--yellow); }
+    .field.bad input, .field.bad select { border-color:#ff7b7b; }
+    .hint { color:var(--muted); font-size:14px; line-height:1.4; }
+    .err { color:#ff9a9a; font-size:14px; font-weight:700; }
+    .err:empty { display:none; }
+    .btn-submit { display:inline-flex; align-items:center; justify-content:center; padding:15px 24px; border:0; border-radius:8px; background:var(--yellow); color:#06131d; font-size:17px; font-weight:900; text-decoration:none; cursor:pointer; }
+    .btn-submit:hover { filter:brightness(1.06); }
+    .btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:13px 18px; border:2px solid var(--yellow); border-radius:8px; background:transparent; color:var(--yellow); font-size:16px; font-weight:900; text-decoration:none; cursor:pointer; }
+    .btn-ghost:hover { background:var(--yellow); color:#06131d; }
+    .form-note { margin:14px 0 0; color:var(--muted); font-size:14.5px; line-height:1.5; }
+    .book-result { margin-top:18px; padding:16px 18px; border:1px solid var(--yellow); border-radius:10px; background:rgba(255,196,0,.08); line-height:1.5; }
+    .book-result p { margin:8px 0 0; }
+    .book-result a { color:var(--yellow); font-weight:800; }
+    .info-card { padding:22px; border:1px solid #3d5566; border-radius:14px; background:#0e1c27; }
+    .info-card small { display:block; margin:0 0 10px; color:var(--yellow); font-weight:900; letter-spacing:.06em; }
+    .info-card small:not(:first-child) { margin-top:22px; }
+    .info-card p { margin:0; line-height:1.55; }
+    .info-card ul { margin:0; padding-left:20px; line-height:1.55; }
+    .info-card li { margin-bottom:9px; }
+    .hours div { display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid #2c4252; }
+    .hours div:last-child { border-bottom:0; }
+    .hours b { text-align:right; }
+    .tel { color:var(--yellow); font-size:19px; font-weight:900; text-decoration:none; }
+    .mode { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:22px; }
+    .mode-opt { position:relative; display:flex; cursor:pointer; }
+    .mode-opt input { position:absolute; opacity:0; }
+    .mode-opt span { display:block; width:100%; padding:14px 16px; border:2px solid #4a6275; border-radius:10px; line-height:1.35; }
+    .mode-opt input:checked + span { border-color:var(--yellow); background:rgba(255,196,0,.1); }
+    .mode-opt input:focus-visible + span { outline:2px solid var(--yellow); outline-offset:2px; }
+    .field + .btn-submit { margin-top:20px; }
+    .calc-result { margin-top:22px; padding:22px; border:2px solid; border-radius:12px; }
+    .res-ok { border-color:#3fbf72; background:rgba(63,191,114,.1); }
+    .res-soon { border-color:var(--yellow); background:rgba(255,196,0,.1); }
+    .res-late { border-color:#ff6b6b; background:rgba(255,107,107,.1); }
+    .calc-result small { display:block; color:var(--muted); font-weight:900; letter-spacing:.06em; }
+    .res-date { margin:6px 0 4px; font-size:clamp(28px,5vw,40px); font-style:italic; font-weight:900; line-height:1.1; }
+    .res-when { font-size:18px; font-weight:700; }
+    .res-how { margin:10px 0 0; color:var(--muted); font-size:15px; }
+    .res-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .res-note { margin:14px 0 0; color:var(--muted); font-size:13.5px; }
+    @media (max-width:860px) { .book-grid { grid-template-columns:1fr; } .form-grid { grid-template-columns:1fr; } .mode { grid-template-columns:1fr; } .res-actions > * { flex:1 1 100%; } }
+  </style>
+
+</head>
+<body>
+  <script>
+    document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var href=a.getAttribute('href');if(!href||href.charAt(0)==='#'||href.indexOf('http')===0||href.indexOf('mailto')===0||href.indexOf('tel')===0||a.target==='_blank')return;e.preventDefault();document.body.classList.add('fade-out');setTimeout(function(){window.location.href=href;},280);});
+  </script>
+  <div class="notice">CENTRO REVISIONE E MECCANICA DI AUTOVEICOLI "ABBATE E FIGLI"</div>
+  <header><div class="wrap topbar"><a class="logo" href="index.html">CENTRO REVISIONE<strong>ABBATE E FIGLI</strong></a><nav><a href="index.html">HOME</a><a href="autostorico.html">AUTOSTORICO</a><a href="auto-usate.html">AUTO USATE</a><a href="lavori.html">LAVORI GIORNALIERI</a><a href="index.html#contatti">CONTATTI</a></nav><a class="wa" href="https://wa.me/393889984140" target="_blank" rel="noopener noreferrer">WhatsApp 388 998 4140</a></div></header>
+  <section class="hero"><div class="wrap"><span class="new-tag">STRUMENTO GRATUITO</span><h1>SCADENZA <span>REVISIONE</span></h1><p>Scopri entro quando devi fare la revisione e ricevi un promemoria sul telefono.</p><a class="back" href="index.html">← Torna alla Home</a></div></section>
+  <div id="new-jobs-banner" style="display:none;background:#0b2540;color:#fff;text-align:center;padding:12px 44px;font-weight:800;font-size:14px;position:relative">
+    <span id="new-jobs-banner-text"></span>
+    <button onclick="document.getElementById('new-jobs-banner').style.display='none'" aria-label="Chiudi" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;font-weight:900;cursor:pointer">✕</button>
+  </div>
+  <script>
+  (function(){
+    var count = document.querySelectorAll('article.job').length;
+    var seen = parseInt(localStorage.getItem('autostorico_jobs_seen') || '0', 10);
+    if (count > seen) {
+      var added = count - seen;
+      var banner = document.getElementById('new-jobs-banner');
+      document.getElementById('new-jobs-banner-text').textContent =
+        (added === 1 ? '🔧 Nuovo lavoro aggiunto!' : '🔧 ' + added + ' nuovi lavori aggiunti!');
+      banner.style.display = 'block';
+      localStorage.setItem('autostorico_jobs_seen', String(count));
+    }
+  })();
+  </script>
+  <main><div class="wrap">
+<div class="book-grid">
+<section class="form-card" id="calc-card">
+<div class="mode" role="radiogroup" aria-label="Qual è la tua situazione?">
+<label class="mode-opt"><input type="radio" name="mode" value="first" checked><span>È la <b>prima revisione</b><br>(auto mai revisionata)</span></label>
+<label class="mode-opt"><input type="radio" name="mode" value="next"><span>Ho <b>già fatto</b><br>la revisione</span></label>
+</div>
+<div class="field"><label for="c-date" id="c-label">Data di prima immatricolazione</label><input type="date" id="c-date"><div class="hint" id="c-hint">La trovi sulla carta di circolazione (libretto).</div><div class="err" id="e-cdate"></div></div>
+<button class="btn-submit" id="c-go" type="button">Calcola la scadenza</button>
+<p class="form-note">Calcolo indicativo per auto, moto e furgoni fino a 3,5 t: fa fede la data riportata sulla carta di circolazione. Per taxi, NCC, ambulanze e mezzi pesanti la revisione è annuale: chiedici.</p>
+<div id="c-result" class="calc-result" hidden aria-live="polite"></div>
+</section>
+<aside class="info-card">
+<small>COME SI CALCOLA</small>
+<ul><li>La <b>prima revisione</b> va fatta entro la fine del mese in cui l&rsquo;auto compie <b>4 anni</b> dall&rsquo;immatricolazione.</li><li>Le successive si fanno ogni <b>2 anni</b>, sempre entro la fine del mese.</li></ul>
+<small>DOVE TROVO LA DATA?</small>
+<p>Sulla carta di circolazione (libretto): data di prima immatricolazione e data dell&rsquo;ultima revisione.</p>
+<small>HAI DUBBI?</small>
+<p><a class="tel" href="https://wa.me/393889984140?text=Buongiorno%2C%20vorrei%20sapere%20quando%20scade%20la%20revisione%20della%20mia%20auto." target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></p>
+</aside>
+</div></div></main>
+
+<footer><div class="wrap footer"><span>© Centro Revisione Abbate e Figli</span><span>Viale della Resurrezione 74/A, Palermo</span><span><a href="mailto:giacomoabbate140@gmail.com">giacomoabbate140@gmail.com</a></span><span>388 998 4140</span></div></footer>
+<script>
+(function () {
+  var MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  var PLAY = 'https://play.google.com/store/apps/details?id=autostorico.myapp&referrer=' + encodeURIComponent('utm_source=sito_abbate&utm_medium=calcolatore_revisione&utm_campaign=autostorico');
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $('c-date'), result = $('c-result'), mode = 'first';
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function long(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  /* ultimo giorno del mese in cui cade la data + N anni */
+  function dueDate(m, dateStr) { var d = parseISO(dateStr), years = m === 'first' ? 4 : 2; return new Date(d.getFullYear() + years, d.getMonth() + 1, 0); }
+  var today = dayStart(new Date());
+  input.max = iso(today); input.min = '1980-01-01';
+
+  [].forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) {
+    r.addEventListener('change', function () {
+      mode = r.value; result.hidden = true; $('e-cdate').textContent = '';
+      $('c-label').textContent = mode === 'first' ? 'Data di prima immatricolazione' : 'Data dell\'ultima revisione';
+      $('c-hint').textContent = mode === 'first' ? 'La trovi sulla carta di circolazione (libretto).' : 'La trovi sul libretto o sull\'etichetta dell\'ultima revisione.';
+      input.value = '';
+    });
+  });
+
+  function ics(due) {
+    function ds(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+    var next = new Date(due.getFullYear(), due.getMonth(), due.getDate() + 1);
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Abbate e Figli//Scadenza revisione//IT', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:revisione-' + ds(due) + '-' + Date.now() + '@abbaterevisioniauto.it', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + ds(due), 'DTEND;VALUE=DATE:' + ds(next), 'SUMMARY:Scadenza revisione auto',
+      'DESCRIPTION:Entro oggi va fatta la revisione. Prenota da Abbate e Figli: https://abbaterevisioniauto.it/prenota.html',
+      'BEGIN:VALARM', 'TRIGGER:-P60D', 'ACTION:DISPLAY', 'DESCRIPTION:Tra 60 giorni scade la revisione', 'END:VALARM',
+      'BEGIN:VALARM', 'TRIGGER:-P14D', 'ACTION:DISPLAY', 'DESCRIPTION:Tra 14 giorni scade la revisione', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  }
+
+  $('c-go').addEventListener('click', function () {
+    var err = $('e-cdate'); err.textContent = '';
+    result.hidden = true; /* un errore non deve lasciare visibile il risultato precedente */
+    if (!input.value) { err.textContent = 'Inserisci la data.'; return; }
+    var d = parseISO(input.value);
+    if (d > today) { err.textContent = 'La data non può essere nel futuro.'; return; }
+    var due = dueDate(mode, input.value), days = Math.round((due - today) / 86400000), cls, when;
+    if (days < 0) { cls = 'late'; when = 'Revisione scaduta da ' + (-days) + (days === -1 ? ' giorno' : ' giorni') + '. Circolare senza revisione ti espone a sanzioni: prenota appena puoi.'; }
+    else if (days === 0) { cls = 'soon'; when = 'Scade oggi: prenota subito.'; }
+    else if (days <= 60) { cls = 'soon'; when = 'Mancano ' + days + (days === 1 ? ' giorno' : ' giorni') + ': conviene prenotare ora.'; }
+    else { cls = 'ok'; var mesi = Math.floor(days / 30.44); when = 'Hai ancora tempo: mancano circa ' + mesi + ' mesi.'; }
+    var how = mode === 'first'
+      ? 'Prima immatricolazione ' + long(d) + ' + 4 anni, entro la fine del mese.'
+      : 'Ultima revisione ' + long(d) + ' + 2 anni, entro la fine del mese.';
+    var nota = 'Scadenza revisione: ' + long(due);
+    result.className = 'calc-result res-' + cls;
+    result.innerHTML = '<small>LA TUA REVISIONE SCADE</small><div class="res-date">' + long(due) + '</div><div class="res-when">' + when + '</div><p class="res-how">' + how + '</p>' +
+      '<div class="res-actions"><a class="btn-submit" href="prenota.html?servizio=revisione&amp;nota=' + encodeURIComponent(nota) + '">Prenota la revisione</a>' +
+      '<button type="button" class="btn-ghost" id="c-ics">📅 Aggiungi al calendario</button>' +
+      '<a class="btn-ghost" href="' + PLAY.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener noreferrer">📱 Ricordamelo con AutoStorico</a></div>' +
+      '<p class="res-note">Calcolo indicativo: fa fede la data sulla carta di circolazione.</p>';
+    result.hidden = false;
+    $('c-ics').addEventListener('click', function () {
+      var blob = new Blob([ics(due)], { type: 'text/calendar;charset=utf-8' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'scadenza-revisione.ics'; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      if (window.gtag) { try { gtag('event', 'scadenza_revisione_calendario'); } catch (e) {} }
+    });
+    if (window.gtag) { try { gtag('event', 'scadenza_revisione_calcolata', { stato: cls, tipo: mode }); } catch (e) {} }
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+
+</script>
+<script src="site-nav.js"></script>
+<script src="analytics-events.js"></script>
+</body>
+</html>
