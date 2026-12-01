@@ -151,6 +151,23 @@
     .res-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
     .res-note { margin:14px 0 0; color:var(--muted); font-size:13.5px; }
     @media (max-width:860px) { .book-grid { grid-template-columns:1fr; } .form-grid { grid-template-columns:1fr; } .mode { grid-template-columns:1fr; } .res-actions > * { flex:1 1 100%; } }
+    .faq-list { display:grid; gap:12px; max-width:900px; margin:0 auto 34px; }
+    .faq { border:1px solid #3d5566; border-radius:12px; background:#0e1c27; }
+    .faq summary { position:relative; padding:18px 52px 18px 20px; font-size:18px; font-weight:800; line-height:1.35; cursor:pointer; list-style:none; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary:after { content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%); display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-size:20px; font-weight:900; }
+    .faq[open] summary:after { content:"\2212"; }
+    .faq[open] { border-color:var(--yellow); }
+    .faq-a { padding:0 20px 18px; color:#d3dee7; font-size:17px; line-height:1.6; }
+    .faq-a p { margin:0; }
+    .faq-a a { color:var(--yellow); font-weight:800; }
+    .price-box { display:flex; align-items:center; gap:18px; margin-bottom:24px; padding:16px 18px; border:2px solid var(--yellow); border-radius:12px; background:rgba(255,196,0,.08); line-height:1.4; }
+    .price { flex:0 0 auto; padding:10px 16px; border-radius:10px; background:var(--yellow); color:#06131d; font-size:30px; font-weight:900; font-style:italic; }
+    .sec-h { margin:0 0 14px; font-size:24px; font-style:italic; }
+    .steps { counter-reset:step; display:grid; gap:12px; margin:0 0 24px; padding:0; list-style:none; }
+    .steps li { counter-increment:step; position:relative; padding:14px 16px 14px 58px; border:1px solid #3d5566; border-radius:10px; background:rgba(255,255,255,.04); line-height:1.5; }
+    .steps li:before { content:counter(step); position:absolute; left:14px; top:13px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-weight:900; }
+    @media (max-width:860px) { .price-box { flex-direction:column; align-items:flex-start; } }
   </style>
 
 </head>
@@ -193,8 +210,9 @@
 <option value="meccanica">Meccanica e riparazioni</option>
 <option value="climatizzazione">Climatizzazione / ricarica aria condizionata</option>
 <option value="gas">Impianto GPL / metano</option>
+<option value="foglio">Foglio di prenotazione (revisione scaduta) – 10 €</option>
 <option value="altro">Altro / non so</option>
-</select><div class="err" id="e-servizio"></div></div>
+</select><div class="hint" id="h-servizio" hidden></div><div class="err" id="e-servizio"></div></div>
 <div class="field"><label for="f-data">Giorno preferito</label><input type="date" id="f-data" required><div class="hint" id="h-data">Siamo aperti dal lunedì al sabato.</div><div class="err" id="e-data"></div></div>
 <div class="field"><label for="f-ora">Orario preferito</label><select id="f-ora" required disabled><option value="">Scegli prima il giorno</option></select><div class="err" id="e-ora"></div></div>
 <div class="field"><label for="f-auto">Marca e modello <span>(facoltativo)</span></label><input id="f-auto" type="text" autocomplete="off" maxlength="60" placeholder="Es. Fiat Panda"></div>
@@ -265,6 +283,12 @@
     fOra.disabled = false;
     fOra.innerHTML = '<option value="">Scegli l\'orario</option>' + slots.map(function (m) { return '<option value="' + fmt(m) + '">' + fmt(m) + '</option>'; }).join('');
   }
+  function onService() {
+    var h = $('h-servizio');
+    if ($('f-servizio').value === 'foglio') { h.hidden = false; h.textContent = 'Dopo l\'invio ti chiediamo su WhatsApp le foto del libretto (fronte e retro) e del documento d\'identità. Costo: 10 euro, valido 24 ore.'; }
+    else { h.hidden = true; h.textContent = ''; }
+  }
+  $('f-servizio').addEventListener('change', onService);
   fData.addEventListener('change', onDate);
   fData.addEventListener('input', onDate);
   $('f-targa').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); });
@@ -275,6 +299,7 @@
     if (s && $('f-servizio').querySelector('option[value="' + s + '"]')) $('f-servizio').value = s;
     if (q.get('nota')) $('f-note').value = q.get('nota').slice(0, 400);
   } catch (e) {}
+  onService();
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -294,6 +319,7 @@
     if (targa) lines.push('Targa: ' + targa);
     lines.push('Nome: ' + nome);
     if ($('f-note').value.trim()) lines.push('Note: ' + $('f-note').value.trim());
+    if (svc.value === 'foglio') lines.push('Ti invio le foto del libretto (fronte e retro) e del documento d\'identità.');
     lines.push('(Richiesta inviata dal sito)');
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
     if (window.gtag) { try { gtag('event', 'prenotazione_whatsapp', { servizio: svc.value, giorno_settimana: DAYS[d.getDay()] }); } catch (e) {} }

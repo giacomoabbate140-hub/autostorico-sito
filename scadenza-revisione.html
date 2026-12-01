@@ -151,6 +151,23 @@
     .res-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
     .res-note { margin:14px 0 0; color:var(--muted); font-size:13.5px; }
     @media (max-width:860px) { .book-grid { grid-template-columns:1fr; } .form-grid { grid-template-columns:1fr; } .mode { grid-template-columns:1fr; } .res-actions > * { flex:1 1 100%; } }
+    .faq-list { display:grid; gap:12px; max-width:900px; margin:0 auto 34px; }
+    .faq { border:1px solid #3d5566; border-radius:12px; background:#0e1c27; }
+    .faq summary { position:relative; padding:18px 52px 18px 20px; font-size:18px; font-weight:800; line-height:1.35; cursor:pointer; list-style:none; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary:after { content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%); display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-size:20px; font-weight:900; }
+    .faq[open] summary:after { content:"\2212"; }
+    .faq[open] { border-color:var(--yellow); }
+    .faq-a { padding:0 20px 18px; color:#d3dee7; font-size:17px; line-height:1.6; }
+    .faq-a p { margin:0; }
+    .faq-a a { color:var(--yellow); font-weight:800; }
+    .price-box { display:flex; align-items:center; gap:18px; margin-bottom:24px; padding:16px 18px; border:2px solid var(--yellow); border-radius:12px; background:rgba(255,196,0,.08); line-height:1.4; }
+    .price { flex:0 0 auto; padding:10px 16px; border-radius:10px; background:var(--yellow); color:#06131d; font-size:30px; font-weight:900; font-style:italic; }
+    .sec-h { margin:0 0 14px; font-size:24px; font-style:italic; }
+    .steps { counter-reset:step; display:grid; gap:12px; margin:0 0 24px; padding:0; list-style:none; }
+    .steps li { counter-increment:step; position:relative; padding:14px 16px 14px 58px; border:1px solid #3d5566; border-radius:10px; background:rgba(255,255,255,.04); line-height:1.5; }
+    .steps li:before { content:counter(step); position:absolute; left:14px; top:13px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-weight:900; }
+    @media (max-width:860px) { .price-box { flex-direction:column; align-items:flex-start; } }
   </style>
 
 </head>
@@ -259,13 +276,17 @@
     result.innerHTML = '<small>LA TUA REVISIONE SCADE</small><div class="res-date">' + long(due) + '</div><div class="res-when">' + when + '</div><p class="res-how">' + how + '</p>' +
       '<div class="res-actions"><a class="btn-submit" href="prenota.html?servizio=revisione&amp;nota=' + encodeURIComponent(nota) + '">Prenota la revisione</a>' +
       '<button type="button" class="btn-ghost" id="c-ics">📅 Aggiungi al calendario</button>' +
-      '<a class="btn-ghost" href="' + PLAY.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener noreferrer">📱 Ricordamelo con AutoStorico</a></div>' +
+      '<a class="btn-ghost" href="' + PLAY.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener noreferrer">📱 Ricordamelo con AutoStorico</a>' +
+      (cls === 'late' ? '<a class="btn-ghost" href="foglio-prenotazione.html">📄 Foglio di prenotazione (10 €)</a>' : '') + '</div>' +
+      (cls === 'late' ? '<p class="res-note"><b>Revisione scaduta?</b> Richiedi online il foglio di prenotazione: 10 euro, lo ricevi su WhatsApp e lo porti con te in sede.</p>' : '') +
+      '<p class="res-note" id="c-ics-note">📅 Con «Aggiungi al calendario» la scadenza viene salvata nel calendario del tuo telefono.</p>' +
       '<p class="res-note">Calcolo indicativo: fa fede la data sulla carta di circolazione.</p>';
     result.hidden = false;
     $('c-ics').addEventListener('click', function () {
       var blob = new Blob([ics(due)], { type: 'text/calendar;charset=utf-8' }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'scadenza-revisione.ics'; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      $('c-ics-note').textContent = '✅ Fatto: apri il file scaricato per salvare la scadenza e i promemoria nel calendario del tuo telefono. I dati restano sul tuo telefono.';
       if (window.gtag) { try { gtag('event', 'scadenza_revisione_calendario'); } catch (e) {} }
     });
     if (window.gtag) { try { gtag('event', 'scadenza_revisione_calcolata', { stato: cls, tipo: mode }); } catch (e) {} }

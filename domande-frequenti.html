@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <script>
+/* Esclude le visite del proprietario da Google Analytics.
+   Apri una volta ?no_track=1 per disattivare il tracciamento su questo dispositivo, ?no_track=0 per riattivarlo. */
+(function(){
+  try {
+    var p = new URLSearchParams(location.search).get('no_track');
+    if (p === '1') localStorage.setItem('no_track', '1');
+    if (p === '0') localStorage.removeItem('no_track');
+    if (localStorage.getItem('no_track') === '1') window['ga-disable-G-HGBM2XETY7'] = true;
+  } catch (e) {}
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HGBM2XETY7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HGBM2XETY7');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domande frequenti sulla revisione | Centro Revisione Abbate e Figli</title>
+  <link rel="canonical" href="https://abbaterevisioniauto.it/domande-frequenti.html">
+<meta name="description" content="Documenti per la revisione, tempi, cosa fare se è scaduta e come prenotare: le risposte del Centro Revisione Abbate e Figli di Palermo.">
+  <style>
+    :root { --navy:#041a2d; --navy-deep:#020c14; --yellow:#ffc400; --red:#cf1f1f; --blue:#2f9fe0; --white:#fff; --muted:#b9c7d1; --line:#31424f; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--white); background:#071018; font-family:Arial,Helvetica,sans-serif; opacity:0; animation:pageFadeIn .4s ease forwards; transition:opacity .28s ease; }
+    body.fade-out { opacity:0 !important; animation:none; }
+    @keyframes pageFadeIn { to { opacity:1; } }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1280px,calc(100% - 30px)); margin:auto; }
+
+    .notice { padding:9px 18px; color:var(--navy); background:var(--yellow); font-weight:900; text-align:center; }
+    header { position:sticky; top:0; z-index:20; background:#03121f; border-bottom:1px solid #263847; }
+    .topbar { display:flex; align-items:center; gap:24px; min-height:84px; }
+    .logo { margin-right:auto; font-weight:900; line-height:1.05; }
+    .logo strong { display:block; margin-top:4px; color:var(--yellow); font-size:23px; }
+    nav { display:flex; gap:23px; font-size:14px; font-weight:900; }
+    nav a { position:relative; padding:8px 0; }
+    nav a::after { position:absolute; right:0; bottom:0; left:0; height:2px; background:var(--yellow); content:""; transform:scaleX(0); transform-origin:center; transition:transform .2s ease; }
+    nav a:hover::after, nav a.active::after { transform:scaleX(1); }
+    .wa { padding:13px 18px; border-radius:8px; background:var(--yellow); color:var(--navy); font-weight:900; white-space:nowrap; }
+
+    .hero { padding:58px 0 48px; border-bottom:4px solid var(--yellow); background:linear-gradient(135deg,#041a2d,#092d4a); text-align:center; }
+    .hero h1 { margin:0; font-size:clamp(44px,7vw,74px); line-height:1; }
+    .hero h1 span { color:var(--yellow); }
+    .hero p { max-width:760px; margin:13px auto 0; color:#dce7ef; font-size:18px; line-height:1.4; }
+    .back { display:inline-flex; margin-top:20px; padding:11px 18px; border:2px solid #fff; border-radius:8px; font-weight:900; transition:background .2s ease,color .2s ease; }
+    .back:hover { background:#fff; color:var(--navy); }
+
+    main { padding:42px 0 70px; }
+    .intro { margin-bottom:32px; text-align:center; }
+    .intro h2 { display:inline-block; margin:0 0 12px; padding-bottom:10px; border-bottom:3px solid var(--yellow); font-size:40px; font-style:italic; }
+    .intro p { margin:0; color:var(--muted); }
+    .jobs { display:grid; gap:34px; }
+
+    .job { --accent:var(--yellow); overflow:hidden; position:relative; border:1px solid #3d5566; border-radius:14px; background:#0e1c27; box-shadow:0 22px 48px rgba(0,0,0,.35); }
+    .job:nth-of-type(3n+2) { --accent:var(--blue); }
+    .job:nth-of-type(3n+3) { --accent:var(--red); }
+    .job::before { position:absolute; top:0; right:0; left:0; z-index:1; height:6px; background:var(--accent); content:""; }
+    .job-head { display:flex; align-items:center; gap:15px; padding:23px 22px 21px; border-bottom:2px solid var(--accent); background:var(--navy-deep); }
+    .job-number, .phase-no { display:grid; flex:0 0 auto; place-items:center; border-radius:8px; background:var(--accent); color:#06131d; font-weight:900; }
+    .job-number { width:54px; height:49px; font-size:22px; }
+    .job-head h2 { margin:0; font-size:clamp(24px,3vw,31px); font-style:italic; line-height:1.1; }
+    .job-head h2 span { color:var(--yellow); }
+
+    .sequence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .phase { display:flex; min-width:0; padding:22px; border-right:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+    .phase:last-child { border-right:0; }
+    .phase img { width:100%; aspect-ratio:4 / 3; margin-bottom:17px; border:1px solid #425565; border-radius:8px; background:#111; object-fit:cover; cursor:zoom-in; transition:transform .3s ease,filter .3s ease; }
+    .phase img:hover { transform:scale(1.02); filter:brightness(1.06); }
+    .phase.no-media { justify-content:center; min-height:286px; background:linear-gradient(145deg,rgba(18,43,58,.9),rgba(8,21,30,.9)); }
+    .phase.no-media::before { display:block; width:34px; height:3px; margin-bottom:18px; background:var(--accent); content:""; }
+    .phase-no { width:42px; height:42px; margin:0 0 14px; font-size:18px; }
+    .phase h3 { margin:0 0 8px; font-size:19px; font-style:italic; line-height:1.15; }
+    .phase h3 strong { display:block; margin-top:4px; color:#fff; font-size:23px; font-style:normal; line-height:1.13; }
+    .phase p { margin:0; color:#d7e0e6; line-height:1.55; }
+
+    .job-foot { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:2px solid var(--accent); background:var(--navy-deep); }
+    .fact { padding:16px 20px; border-right:1px solid var(--line); }
+    .fact:last-child { border-right:0; }
+    .fact small { display:block; margin-bottom:5px; color:var(--yellow); font-weight:900; }
+    .fact strong { font-size:15px; line-height:1.4; }
+
+    .cta { margin-top:30px; padding:28px; border:1px solid #344653; border-radius:13px; background:#0b151d; text-align:center; }
+    .cta h2 { margin:0; font-style:italic; }
+    .cta p { color:var(--muted); }
+    .cta a { display:inline-flex; margin-top:8px; padding:14px 20px; border-radius:8px; background:var(--yellow); color:var(--navy); font-weight:900; transition:transform .2s ease,box-shadow .2s ease; }
+    .cta a:hover { box-shadow:0 10px 22px rgba(255,196,0,.35); transform:translateY(-3px); }
+    footer { padding:21px 0; border-top:1px solid #263746; background:#02080d; color:#d5dee7; font-size:13px; }
+    .footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+
+    @media (max-width:980px) { nav { gap:14px; font-size:12px; } .topbar { gap:16px; } }
+    @media (max-width:900px) { nav { display:none; } .sequence,.job-foot { grid-template-columns:1fr; } .phase,.fact { border-right:0; border-bottom:1px solid var(--line); } .phase:last-child,.fact:last-child { border-bottom:0; } .phase { min-height:0; } .phase.no-media { min-height:0; } .phase img { max-height:520px; object-fit:contain; } }
+    @media (max-width:600px) { .wrap { width:min(100% - 24px,1280px); } .topbar { min-height:72px; } .logo strong { font-size:21px; } .wa { padding:10px; font-size:12px; white-space:normal; } .hero { padding:45px 0; } .hero p { font-size:17px; } .intro h2 { font-size:34px; } .job-head { padding:20px; } .job-number { width:53px; height:48px; } .phase { padding:20px; } .jobs { gap:28px; } }
+  
+        /* ===== Prenotazione e calcolo scadenza ===== */
+    .new-tag { display:inline-block; margin-bottom:16px; padding:6px 14px; border-radius:999px; background:var(--yellow); color:#06131d; font-size:13px; font-weight:900; letter-spacing:.09em; }
+    .book-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .form-card { padding:26px; border:1px solid #3d5566; border-radius:14px; background:linear-gradient(135deg,#0b2540,#0e1c27); box-shadow:0 22px 48px rgba(0,0,0,.35); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; }
+    .field { display:grid; gap:7px; align-content:start; }
+    .field.full { grid-column:1 / -1; }
+    .field label { font-size:15.5px; font-weight:800; }
+    .field label span { color:var(--muted); font-weight:600; }
+    .field input, .field select, .field textarea { width:100%; box-sizing:border-box; padding:13px 14px; border:1px solid #4a6275; border-radius:8px; background:#06131d; color:#fff; font:inherit; font-size:16px; color-scheme:dark; }
+    .field textarea { resize:vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--yellow); outline-offset:1px; border-color:var(--yellow); }
+    .field.bad input, .field.bad select { border-color:#ff7b7b; }
+    .hint { color:var(--muted); font-size:14px; line-height:1.4; }
+    .err { color:#ff9a9a; font-size:14px; font-weight:700; }
+    .err:empty { display:none; }
+    .btn-submit { display:inline-flex; align-items:center; justify-content:center; padding:15px 24px; border:0; border-radius:8px; background:var(--yellow); color:#06131d; font-size:17px; font-weight:900; text-decoration:none; cursor:pointer; }
+    .btn-submit:hover { filter:brightness(1.06); }
+    .btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:13px 18px; border:2px solid var(--yellow); border-radius:8px; background:transparent; color:var(--yellow); font-size:16px; font-weight:900; text-decoration:none; cursor:pointer; }
+    .btn-ghost:hover { background:var(--yellow); color:#06131d; }
+    .form-note { margin:14px 0 0; color:var(--muted); font-size:14.5px; line-height:1.5; }
+    .book-result { margin-top:18px; padding:16px 18px; border:1px solid var(--yellow); border-radius:10px; background:rgba(255,196,0,.08); line-height:1.5; }
+    .book-result p { margin:8px 0 0; }
+    .book-result a { color:var(--yellow); font-weight:800; }
+    .info-card { padding:22px; border:1px solid #3d5566; border-radius:14px; background:#0e1c27; }
+    .info-card small { display:block; margin:0 0 10px; color:var(--yellow); font-weight:900; letter-spacing:.06em; }
+    .info-card small:not(:first-child) { margin-top:22px; }
+    .info-card p { margin:0; line-height:1.55; }
+    .info-card ul { margin:0; padding-left:20px; line-height:1.55; }
+    .info-card li { margin-bottom:9px; }
+    .hours div { display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid #2c4252; }
+    .hours div:last-child { border-bottom:0; }
+    .hours b { text-align:right; }
+    .tel { color:var(--yellow); font-size:19px; font-weight:900; text-decoration:none; }
+    .mode { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:22px; }
+    .mode-opt { position:relative; display:flex; cursor:pointer; }
+    .mode-opt input { position:absolute; opacity:0; }
+    .mode-opt span { display:block; width:100%; padding:14px 16px; border:2px solid #4a6275; border-radius:10px; line-height:1.35; }
+    .mode-opt input:checked + span { border-color:var(--yellow); background:rgba(255,196,0,.1); }
+    .mode-opt input:focus-visible + span { outline:2px solid var(--yellow); outline-offset:2px; }
+    .field + .btn-submit { margin-top:20px; }
+    .calc-result { margin-top:22px; padding:22px; border:2px solid; border-radius:12px; }
+    .res-ok { border-color:#3fbf72; background:rgba(63,191,114,.1); }
+    .res-soon { border-color:var(--yellow); background:rgba(255,196,0,.1); }
+    .res-late { border-color:#ff6b6b; background:rgba(255,107,107,.1); }
+    .calc-result small { display:block; color:var(--muted); font-weight:900; letter-spacing:.06em; }
+    .res-date { margin:6px 0 4px; font-size:clamp(28px,5vw,40px); font-style:italic; font-weight:900; line-height:1.1; }
+    .res-when { font-size:18px; font-weight:700; }
+    .res-how { margin:10px 0 0; color:var(--muted); font-size:15px; }
+    .res-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .res-note { margin:14px 0 0; color:var(--muted); font-size:13.5px; }
+    @media (max-width:860px) { .book-grid { grid-template-columns:1fr; } .form-grid { grid-template-columns:1fr; } .mode { grid-template-columns:1fr; } .res-actions > * { flex:1 1 100%; } }
+    .faq-list { display:grid; gap:12px; max-width:900px; margin:0 auto 34px; }
+    .faq { border:1px solid #3d5566; border-radius:12px; background:#0e1c27; }
+    .faq summary { position:relative; padding:18px 52px 18px 20px; font-size:18px; font-weight:800; line-height:1.35; cursor:pointer; list-style:none; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary:after { content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%); display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-size:20px; font-weight:900; }
+    .faq[open] summary:after { content:"\2212"; }
+    .faq[open] { border-color:var(--yellow); }
+    .faq-a { padding:0 20px 18px; color:#d3dee7; font-size:17px; line-height:1.6; }
+    .faq-a p { margin:0; }
+    .faq-a a { color:var(--yellow); font-weight:800; }
+    .price-box { display:flex; align-items:center; gap:18px; margin-bottom:24px; padding:16px 18px; border:2px solid var(--yellow); border-radius:12px; background:rgba(255,196,0,.08); line-height:1.4; }
+    .price { flex:0 0 auto; padding:10px 16px; border-radius:10px; background:var(--yellow); color:#06131d; font-size:30px; font-weight:900; font-style:italic; }
+    .sec-h { margin:0 0 14px; font-size:24px; font-style:italic; }
+    .steps { counter-reset:step; display:grid; gap:12px; margin:0 0 24px; padding:0; list-style:none; }
+    .steps li { counter-increment:step; position:relative; padding:14px 16px 14px 58px; border:1px solid #3d5566; border-radius:10px; background:rgba(255,255,255,.04); line-height:1.5; }
+    .steps li:before { content:counter(step); position:absolute; left:14px; top:13px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-weight:900; }
+    @media (max-width:860px) { .price-box { flex-direction:column; align-items:flex-start; } }
+  </style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quali documenti servono per la revisione?", "acceptedAnswer": {"@type": "Answer", "text": "La carta di circolazione (libretto) del veicolo, in originale. Porta anche il mezzo con le targhe ben visibili."}}, {"@type": "Question", "name": "Ogni quanto si fa la revisione?", "acceptedAnswer": {"@type": "Answer", "text": "Per auto, moto e furgoni fino a 3,5 t la prima revisione va fatta dopo 4 anni dall'immatricolazione, poi ogni 2 anni, sempre entro la fine del mese. Calcola la tua scadenza."}}, {"@type": "Question", "name": "Quanto tempo ci vuole?", "acceptedAnswer": {"@type": "Answer", "text": "In genere meno di un'ora. Prenotando online riduci l'attesa: prenota il tuo orario."}}, {"@type": "Question", "name": "Quanto costa la revisione?", "acceptedAnswer": {"@type": "Answer", "text": "Il costo della revisione è una tariffa stabilita a livello nazionale e può essere aggiornata nel tempo: scrivici su WhatsApp per l'importo di oggi."}}, {"@type": "Question", "name": "Cosa succede se la revisione è scaduta?", "acceptedAnswer": {"@type": "Answer", "text": "Circolare con la revisione scaduta ti espone a sanzioni. Se è già scaduta puoi richiedere online il foglio di prenotazione: costa 10 euro, lo ricevi su WhatsApp e lo porti con te in sede."}}, {"@type": "Question", "name": "Cos'è il foglio di prenotazione?", "acceptedAnswer": {"@type": "Answer", "text": "È un foglio che ricevi su WhatsApp, da stampare e tenere con te. Ha validità di 24 ore e lo presenti in sede nel giorno dell'appuntamento. Lo richiedi online, senza venire da noi, con 10 euro e inviando le foto del libretto (fronte e retro) e del documento d'identità."}}, {"@type": "Question", "name": "Cos'è la pre-revisione?", "acceptedAnswer": {"@type": "Answer", "text": "È un controllo che facciamo prima della revisione ufficiale per scoprire in anticipo eventuali difetti e sistemarli. Scopri la pre-revisione."}}, {"@type": "Question", "name": "Cosa succede se non supero la revisione?", "acceptedAnswer": {"@type": "Answer", "text": "Se l'esito è «ripetere», sistemi i difetti e rifai il controllo. Se è «sospesa», per difetti gravi, il veicolo non può circolare finché non viene riparato e riesaminato. Con la pre-revisione eviti le sorprese."}}, {"@type": "Question", "name": "Come prenoto un appuntamento?", "acceptedAnswer": {"@type": "Answer", "text": "Online, in un minuto: scegli servizio, giorno e orario e ci scrivi su WhatsApp. Vai alla prenotazione. Siamo aperti dal lunedì al venerdì 08:30–13:00 e 14:30–18:00, il sabato 08:30–12:30."}}, {"@type": "Question", "name": "Dove siete?", "acceptedAnswer": {"@type": "Answer", "text": "In Viale della Resurrezione 74/A, a Palermo. Per chiamarci: 091 671 8292."}}]}</script>
+</head>
+<body>
+  <script>
+    document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var href=a.getAttribute('href');if(!href||href.charAt(0)==='#'||href.indexOf('http')===0||href.indexOf('mailto')===0||href.indexOf('tel')===0||a.target==='_blank')return;e.preventDefault();document.body.classList.add('fade-out');setTimeout(function(){window.location.href=href;},280);});
+  </script>
+  <div class="notice">CENTRO REVISIONE E MECCANICA DI AUTOVEICOLI "ABBATE E FIGLI"</div>
+  <header><div class="wrap topbar"><a class="logo" href="index.html">CENTRO REVISIONE<strong>ABBATE E FIGLI</strong></a><nav><a href="index.html">HOME</a><a href="autostorico.html">AUTOSTORICO</a><a href="auto-usate.html">AUTO USATE</a><a href="lavori.html">LAVORI GIORNALIERI</a><a href="index.html#contatti">CONTATTI</a></nav><a class="wa" href="https://wa.me/393889984140" target="_blank" rel="noopener noreferrer">WhatsApp 388 998 4140</a></div></header>
+  <section class="hero"><div class="wrap"><span class="new-tag">RISPOSTE UTILI</span><h1>DOMANDE <span>FREQUENTI</span></h1><p>Documenti, tempi e cosa fare se la revisione è scaduta: le risposte alle domande che ci fanno più spesso.</p><a class="back" href="index.html">← Torna alla Home</a></div></section>
+  <div id="new-jobs-banner" style="display:none;background:#0b2540;color:#fff;text-align:center;padding:12px 44px;font-weight:800;font-size:14px;position:relative">
+    <span id="new-jobs-banner-text"></span>
+    <button onclick="document.getElementById('new-jobs-banner').style.display='none'" aria-label="Chiudi" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;font-weight:900;cursor:pointer">✕</button>
+  </div>
+  <script>
+  (function(){
+    var count = document.querySelectorAll('article.job').length;
+    var seen = parseInt(localStorage.getItem('autostorico_jobs_seen') || '0', 10);
+    if (count > seen) {
+      var added = count - seen;
+      var banner = document.getElementById('new-jobs-banner');
+      document.getElementById('new-jobs-banner-text').textContent =
+        (added === 1 ? '🔧 Nuovo lavoro aggiunto!' : '🔧 ' + added + ' nuovi lavori aggiunti!');
+      banner.style.display = 'block';
+      localStorage.setItem('autostorico_jobs_seen', String(count));
+    }
+  })();
+  </script>
+  <main><div class="wrap"><div class="faq-list"><details class="faq"><summary>Quali documenti servono per la revisione?</summary><div class="faq-a"><p>La carta di circolazione (libretto) del veicolo, in originale. Porta anche il mezzo con le targhe ben visibili.</p></div></details><details class="faq"><summary>Ogni quanto si fa la revisione?</summary><div class="faq-a"><p>Per auto, moto e furgoni fino a 3,5 t la prima revisione va fatta dopo 4 anni dall'immatricolazione, poi ogni 2 anni, sempre entro la fine del mese. <a href="scadenza-revisione.html">Calcola la tua scadenza</a>.</p></div></details><details class="faq"><summary>Quanto tempo ci vuole?</summary><div class="faq-a"><p>In genere meno di un'ora. Prenotando online riduci l'attesa: <a href="prenota.html">prenota il tuo orario</a>.</p></div></details><details class="faq"><summary>Quanto costa la revisione?</summary><div class="faq-a"><p>Il costo della revisione è una tariffa stabilita a livello nazionale e può essere aggiornata nel tempo: scrivici su WhatsApp per l'importo di oggi.</p></div></details><details class="faq"><summary>Cosa succede se la revisione è scaduta?</summary><div class="faq-a"><p>Circolare con la revisione scaduta ti espone a sanzioni. Se è già scaduta puoi richiedere online il <a href="foglio-prenotazione.html">foglio di prenotazione</a>: costa 10 euro, lo ricevi su WhatsApp e lo porti con te in sede.</p></div></details><details class="faq"><summary>Cos'è il foglio di prenotazione?</summary><div class="faq-a"><p>È un foglio che ricevi su WhatsApp, da stampare e tenere con te. Ha validità di 24 ore e lo presenti in sede nel giorno dell'appuntamento. Lo richiedi online, senza venire da noi, con 10 euro e inviando le foto del libretto (fronte e retro) e del documento d'identità.</p></div></details><details class="faq"><summary>Cos'è la pre-revisione?</summary><div class="faq-a"><p>È un controllo che facciamo prima della revisione ufficiale per scoprire in anticipo eventuali difetti e sistemarli. <a href="pre-revisione.html">Scopri la pre-revisione</a>.</p></div></details><details class="faq"><summary>Cosa succede se non supero la revisione?</summary><div class="faq-a"><p>Se l'esito è «ripetere», sistemi i difetti e rifai il controllo. Se è «sospesa», per difetti gravi, il veicolo non può circolare finché non viene riparato e riesaminato. Con la pre-revisione eviti le sorprese.</p></div></details><details class="faq"><summary>Come prenoto un appuntamento?</summary><div class="faq-a"><p>Online, in un minuto: scegli servizio, giorno e orario e ci scrivi su WhatsApp. <a href="prenota.html">Vai alla prenotazione</a>. Siamo aperti dal lunedì al venerdì 08:30–13:00 e 14:30–18:00, il sabato 08:30–12:30.</p></div></details><details class="faq"><summary>Dove siete?</summary><div class="faq-a"><p>In Viale della Resurrezione 74/A, a Palermo. Per chiamarci: 091 671 8292.</p></div></details></div><div class="cta"><h2>Non trovi la risposta?</h2><p>Scrivici su WhatsApp: ti rispondiamo volentieri.</p><a href="https://wa.me/393889984140?text=Buongiorno%2C%20ho%20una%20domanda." target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></div></div></main>
+<footer><div class="wrap footer"><span>© Centro Revisione Abbate e Figli</span><span>Viale della Resurrezione 74/A, Palermo</span><span><a href="mailto:giacomoabbate140@gmail.com">giacomoabbate140@gmail.com</a></span><span>388 998 4140</span></div></footer>
+<script>
+
+</script>
+<script src="site-nav.js"></script>
+<script src="analytics-events.js"></script>
+</body>
+</html>
