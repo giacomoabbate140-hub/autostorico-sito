@@ -24,7 +24,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scadenza revisione: calcola quando scade | Centro Revisione Abbate e Figli</title>
   <link rel="canonical" href="https://abbaterevisioniauto.it/scadenza-revisione.html">
-<meta name="description" content="Calcola la scadenza della revisione di auto e moto: data di prima immatricolazione o ultima revisione, con promemoria sul calendario.">
+<meta name="description" content="Calcola la scadenza della revisione della tua auto: data di prima immatricolazione o ultima revisione, con promemoria sul calendario.">
   <style>
     :root { --navy:#041a2d; --navy-deep:#020c14; --yellow:#ffc400; --red:#cf1f1f; --blue:#2f9fe0; --white:#fff; --muted:#b9c7d1; --line:#31424f; }
     * { box-sizing:border-box; }
@@ -205,7 +205,7 @@
 </div>
 <div class="field"><label for="c-date" id="c-label">Data di prima immatricolazione</label><input type="date" id="c-date"><div class="hint" id="c-hint">La trovi sulla carta di circolazione (libretto).</div><div class="err" id="e-cdate"></div></div>
 <button class="btn-submit" id="c-go" type="button">Calcola la scadenza</button>
-<p class="form-note">Calcolo indicativo per auto, moto e furgoni fino a 3,5 t: fa fede la data riportata sulla carta di circolazione. Per taxi, NCC, ambulanze e mezzi pesanti la revisione è annuale: chiedici.</p>
+<p class="form-note">Calcolo indicativo per le auto: fa fede la data riportata sulla carta di circolazione. Da noi si fa la revisione solo delle auto.</p>
 <div id="c-result" class="calc-result" hidden aria-live="polite"></div>
 </section>
 <aside class="info-card">
@@ -278,7 +278,7 @@
       '<button type="button" class="btn-ghost" id="c-ics">📅 Aggiungi al calendario</button>' +
       '<a class="btn-ghost" href="' + PLAY.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener noreferrer">📱 Ricordamelo con AutoStorico</a>' +
       (cls === 'late' ? '<a class="btn-ghost" href="foglio-prenotazione.html">📄 Foglio di prenotazione (10 €)</a>' : '') + '</div>' +
-      (cls === 'late' ? '<p class="res-note"><b>Revisione scaduta?</b> Richiedi online il foglio di prenotazione: 10 euro, lo ricevi su WhatsApp e lo porti con te in sede.</p>' : '') +
+      (cls === 'late' ? '<p class="res-note"><b>Revisione scaduta?</b> Se non riesci a venire in sede, con 10 euro prenoti da casa il foglio di prenotazione: lo ricevi su WhatsApp e lo porti con te.</p>' : '') +
       '<p class="res-note" id="c-ics-note">📅 Con «Aggiungi al calendario» la scadenza viene salvata nel calendario del tuo telefono.</p>' +
       '<p class="res-note">Calcolo indicativo: fa fede la data sulla carta di circolazione.</p>';
     result.hidden = false;
