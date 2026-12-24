@@ -168,6 +168,18 @@
     .steps li { counter-increment:step; position:relative; padding:14px 16px 14px 58px; border:1px solid #3d5566; border-radius:10px; background:rgba(255,255,255,.04); line-height:1.5; }
     .steps li:before { content:counter(step); position:absolute; left:14px; top:13px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:var(--yellow); color:#06131d; font-weight:900; }
     @media (max-width:860px) { .price-box { flex-direction:column; align-items:flex-start; } }
+      .recall { position:relative; margin-top:22px; padding:20px; border:2px dashed var(--yellow); border-radius:12px; background:rgba(255,196,0,.06); }
+    .recall h3 { margin:0 0 8px; font-size:clamp(21px,3vw,26px); font-style:italic; line-height:1.2; }
+    .recall h3 span { color:var(--yellow); }
+    .recall p { margin:0 0 14px; line-height:1.55; }
+    .recall-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .consent { display:flex; align-items:flex-start; gap:10px; margin:0 0 12px; color:#d3dee7; font-size:14.5px; line-height:1.45; cursor:pointer; }
+    .consent input { flex:0 0 auto; width:20px; height:20px; margin-top:2px; accent-color:var(--yellow); }
+    .consent a { color:var(--yellow); font-weight:800; }
+    .recall .err { margin-bottom:10px; }
+    .recall .err a { color:var(--yellow); }
+    .recall-done { padding:14px 16px; border:1px solid #3fbf72; border-radius:10px; background:rgba(63,191,114,.1); line-height:1.5; }
+    @media (max-width:860px) { .recall-grid { grid-template-columns:1fr; } }
   </style>
 
 </head>
@@ -209,6 +221,8 @@
 <div id="c-result" class="calc-result" hidden aria-live="polite"></div>
 </section>
 <aside class="info-card">
+<small>DIMENTICHI SEMPRE LA REVISIONE?</small>
+<p>Calcola la scadenza e lasciaci il numero: <b>ti aiutiamo noi</b>, ti avvisiamo su WhatsApp prima che scada.</p>
 <small>COME SI CALCOLA</small>
 <ul><li>La <b>prima revisione</b> va fatta entro la fine del mese in cui l&rsquo;auto compie <b>4 anni</b> dall&rsquo;immatricolazione.</li><li>Le successive si fanno ogni <b>2 anni</b>, sempre entro la fine del mese.</li></ul>
 <small>DOVE TROVO LA DATA?</small>
@@ -257,6 +271,47 @@
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
 
+
+  /* ===== Richiamo: "Dimentichi sempre la revisione? Ti aiutiamo noi" ===== */
+  var SB_URL = 'https://akegznovhcifxbdgsnxx.supabase.co', SB_KEY = 'sb_publishable_U9l_vFazO5x0GqlndV74iQ_RA8TCDAb';
+  function renderRecall(due) {
+    var old = $('recall'); if (old) old.remove();
+    var box = document.createElement('div'); box.id = 'recall'; box.className = 'recall';
+    box.innerHTML = '<h3>Dimentichi sempre la revisione? <span>Ti aiutiamo noi.</span></h3>' +
+      '<p>Lasciaci il tuo numero: ti scriviamo su WhatsApp prima della scadenza, così non rischi un verbale. Un solo messaggio, niente pubblicità.</p>' +
+      '<div class="recall-grid"><div class="field"><label for="r-nome">Il tuo nome</label><input id="r-nome" type="text" autocomplete="name" maxlength="60"></div>' +
+      '<div class="field"><label for="r-tel">Numero WhatsApp</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Es. 388 123 4567"></div>' +
+      '<div class="field full"><label for="r-targa">Targa <span>(facoltativa)</span></label><input id="r-targa" type="text" autocomplete="off" maxlength="9" autocapitalize="characters" placeholder="Es. AB123CD"></div></div>' +
+      '<input type="text" id="r-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">' +
+      '<label class="consent"><input type="checkbox" id="r-ok"><span>Acconsento a essere ricontattato su WhatsApp da Abbate e Figli per ricordarmi la scadenza della revisione. <a href="privacy-promemoria.html" target="_blank" rel="noopener">Informativa privacy</a></span></label>' +
+      '<div class="err" id="r-err"></div><button type="button" class="btn-submit" id="r-go">Avvisami prima della scadenza</button><div class="recall-done" id="r-done" hidden></div>';
+    result.appendChild(box);
+    $('r-targa').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); });
+    $('r-go').addEventListener('click', function () {
+      var err = $('r-err'); err.textContent = '';
+      var nome = $('r-nome').value.trim(), tel = $('r-tel').value.replace(/[^0-9+]/g, ''), targa = $('r-targa').value.replace(/\s+/g, '');
+      if (nome.length < 2) { err.textContent = 'Scrivi il tuo nome.'; return; }
+      if (tel.replace(/\D/g, '').length < 9 || tel.replace(/\D/g, '').length > 15) { err.textContent = 'Controlla il numero di telefono.'; return; }
+      if (targa && !/^[A-Z0-9]{5,8}$/.test(targa)) { err.textContent = 'Controlla la targa (da 5 a 8 caratteri).'; return; }
+      if (!$('r-ok').checked) { err.textContent = 'Per ricevere l\'avviso serve il tuo consenso.'; return; }
+      var done = $('r-done'), btn = $('r-go');
+      function ok() {
+        box.querySelector('.recall-grid').hidden = true; btn.hidden = true; box.querySelector('.consent').hidden = true;
+        done.hidden = false; done.innerHTML = '<strong>✅ Fatto!</strong> Ti scriviamo su WhatsApp prima del ' + long(due) + '. Puoi chiedere di essere cancellato in qualsiasi momento scrivendoci.';
+        if (window.gtag) { try { gtag('event', 'richiamo_revisione_iscrizione'); } catch (e) {} }
+      }
+      if ($('r-web').value) { ok(); return; } /* anti-bot: campo nascosto compilato */
+      btn.disabled = true; btn.textContent = 'Invio…';
+      fetch(SB_URL + '/rest/v1/rpc/submit_revision_reminder', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY },
+        body: JSON.stringify({ p_name: nome, p_phone: tel, p_plate: targa || null, p_due: iso(due) })
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); ok(); }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Avvisami prima della scadenza';
+        err.innerHTML = 'Non siamo riusciti a salvare il numero. <a href="https://wa.me/393889984140?text=Buongiorno%2C%20vorrei%20essere%20avvisato%20prima%20della%20scadenza%20della%20revisione." target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a> e lo facciamo noi.';
+      });
+    });
+  }
+
   $('c-go').addEventListener('click', function () {
     var err = $('e-cdate'); err.textContent = '';
     result.hidden = true; /* un errore non deve lasciare visibile il risultato precedente */
@@ -282,6 +337,7 @@
       '<p class="res-note" id="c-ics-note">📅 Con «Aggiungi al calendario» la scadenza viene salvata nel calendario del tuo telefono.</p>' +
       '<p class="res-note">Calcolo indicativo: fa fede la data sulla carta di circolazione.</p>';
     result.hidden = false;
+    renderRecall(due);
     $('c-ics').addEventListener('click', function () {
       var blob = new Blob([ics(due)], { type: 'text/calendar;charset=utf-8' }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'scadenza-revisione.ics'; document.body.appendChild(a); a.click();
@@ -295,6 +351,7 @@
 })();
 
 </script>
+<script src="feedback.js"></script>
 <script src="site-nav.js"></script>
 <script src="analytics-events.js"></script>
 </body>
