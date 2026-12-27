@@ -285,7 +285,7 @@
   }
   function onService() {
     var h = $('h-servizio');
-    if ($('f-servizio').value === 'foglio') { h.hidden = false; h.textContent = 'Dopo l\'invio ti chiediamo su WhatsApp le foto del libretto (fronte e retro) e del documento d\'identità. Costo: 10 euro, valido 24 ore.'; }
+    if ($('f-servizio').value === 'foglio') { h.hidden = false; h.textContent = 'Dopo l\'invio ti chiediamo su WhatsApp le foto del libretto (fronte e retro) e del documento d\'identità. Costo: 10 euro da pagare in sede in contanti, valido 24 ore.'; }
     else { h.hidden = true; h.textContent = ''; }
   }
   $('f-servizio').addEventListener('change', onService);
