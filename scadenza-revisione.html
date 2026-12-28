@@ -178,6 +178,7 @@
     .consent a { color:var(--yellow); font-weight:800; }
     .recall .err { margin-bottom:10px; }
     .recall .err a { color:var(--yellow); }
+    .recall [hidden] { display:none !important; }
     .recall-done { padding:14px 16px; border:1px solid #3fbf72; border-radius:10px; background:rgba(63,191,114,.1); line-height:1.5; }
     @media (max-width:860px) { .recall-grid { grid-template-columns:1fr; } }
   </style>
@@ -297,7 +298,9 @@
       var done = $('r-done'), btn = $('r-go');
       function ok() {
         box.querySelector('.recall-grid').hidden = true; btn.hidden = true; box.querySelector('.consent').hidden = true;
-        done.hidden = false; done.innerHTML = '<strong>✅ Fatto!</strong> Ti scriviamo su WhatsApp prima del ' + long(due) + '. Puoi chiedere di essere cancellato in qualsiasi momento scrivendoci.';
+        var wa = 'https://wa.me/393889984140?text=' + encodeURIComponent('Buongiorno, ho chiesto di essere avvisato per la scadenza della revisione (' + long(due) + ').' + (targa ? ' Targa ' + targa + '.' : ''));
+        done.hidden = false; done.innerHTML = '<strong>✅ Fatto!</strong> ' + (due < today ? 'La tua revisione risulta già scaduta: ti scriviamo su WhatsApp per aiutarti a prenotare.' : 'Ti scriviamo su WhatsApp prima del ' + long(due) + '.') + ' Puoi chiedere di essere cancellato in qualsiasi momento scrivendoci.' +
+          '<p style="margin:12px 0 0">Vuoi una conferma subito? <a href="' + wa + '" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></p>';
         if (window.gtag) { try { gtag('event', 'richiamo_revisione_iscrizione'); } catch (e) {} }
       }
       if ($('r-web').value) { ok(); return; } /* anti-bot: campo nascosto compilato */
